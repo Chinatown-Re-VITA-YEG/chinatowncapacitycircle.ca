@@ -1,10 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Syne:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@600;700;800&display=swap');
+
+/* Telegraf is a licensed font: put the .otf files in a /fonts folder next to this file.
+   Archivo (Google Fonts) is only a fallback if they fail to load. */
+@font-face{font-family:'Telegraf';src:url('fonts/TelegrafRegular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Telegraf';src:url('fonts/TelegrafUltraLight200.otf') format('opentype');font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:'Telegraf';src:url('fonts/TelegrafUltraBold800.otf') format('opentype');font-weight:800;font-style:normal;font-display:swap}
 :root{
+  --display:'Telegraf','Archivo',Arial,sans-serif;
   --teal:#8bd8d8;
   --red:#ee1c1c;
   --black:#000;
   --ink:#111;
   --wash:rgba(255,255,255,.84);
+  --gutter:max(clamp(24px,10vw,150px),calc((100vw - 1100px)/2));
+  --gutter-wide:max(clamp(20px,6vw,88px),calc((100vw - 1280px)/2));
   --brand-gradient:linear-gradient(90deg,var(--teal),var(--red));
 }
 *{box-sizing:border-box}
@@ -12,11 +21,11 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;color:var(--black);font-family:'Poppins',Arial,sans-serif;background:#f1f5f6}
 
 /* Header */
-.site-header{height:110px;padding:0 clamp(20px,6vw,88px);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;background:#fff;border-bottom:4px solid transparent;border-image:var(--brand-gradient) 1;transition:height .25s ease,box-shadow .25s ease}
-.brand{display:flex;align-items:center;gap:12px;font:800 15px/1.05 Syne,sans-serif;letter-spacing:-.02em;color:var(--black);text-decoration:none}
+.site-header{height:110px;padding:0 var(--gutter-wide);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;background:#fff;border-bottom:4px solid transparent;border-image:var(--brand-gradient) 1;transition:height .25s ease,box-shadow .25s ease}
+.brand{display:flex;align-items:center;gap:12px;font:800 15px/1.05 var(--display);letter-spacing:-.02em;color:var(--black);text-decoration:none}
 .brand-logo{width:100px;height:100px;object-fit:contain;display:block;transition:width .25s ease,height .25s ease}
 .brand-name{display:block}
-.brand-name span{font-weight:600}
+.brand-name span{font-weight:400}
 .site-header.scrolled{height:58px;box-shadow:0 3px 15px rgba(0,0,0,.1)}
 .site-header.scrolled .brand-logo{width:34px;height:34px}
 .site-header.scrolled .brand{font-size:13px}
@@ -27,11 +36,11 @@ nav a:hover,footer a:hover{text-decoration:underline}
 .nav-cta:hover{text-decoration:none!important;background:var(--red)}
 
 /* Panels: faded workshop photo behind every slide */
-.panel{min-height:calc(100svh - 110px);position:relative;display:flex;align-items:center;overflow:hidden;padding:clamp(70px,10vw,140px) clamp(24px,10vw,150px);background:linear-gradient(var(--wash),var(--wash)),url('assets/community-workshop.webp') center/cover #eef3f4}
+.panel{min-height:calc(100svh - 110px);position:relative;display:flex;align-items:center;overflow:hidden;padding:clamp(70px,10vw,140px) var(--gutter);background:linear-gradient(var(--wash),var(--wash)),url('assets/community-workshop.webp') center/cover #eef3f4}
 .panel-inner{width:min(100%,960px)}
 .panel-inner.center{margin:auto}
 
-h1,h2{font-family:Syne,sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.04em;margin:0}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.04;letter-spacing:-.04em;margin:0}
 h1{font-size:clamp(48px,9vw,120px)}
 h2{font-size:clamp(34px,5.6vw,72px)}
 p{margin:0}
@@ -41,6 +50,9 @@ p{margin:0}
 /* The brand gradient block, used behind key text */
 .flag{display:inline-block;background:var(--brand-gradient);padding:.35em .7em;border-radius:14px}
 mark{background:var(--brand-gradient);color:inherit;padding:.02em .22em;border-radius:12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* Even-numbered slides: plain white */
+.panel:nth-of-type(even){background:#fff}
 
 /* Hero */
 .hero h1{margin-bottom:30px}
@@ -56,11 +68,11 @@ mark{background:var(--brand-gradient);color:inherit;padding:.02em .22em;border-r
 .ask-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
 .ask-grid a{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;padding:22px;border-radius:16px;text-decoration:none;color:var(--black);background:#fff;border:2px solid var(--black);min-height:100px;transition:background .2s,color .2s}
 .ask-grid a:hover{background:var(--black);color:#fff}
-.ask-grid span{font:800 28px Syne,sans-serif}
-.ask-grid strong{font:700 clamp(17px,1.8vw,21px)/1.2 Syne,sans-serif;letter-spacing:-.02em}
+.ask-grid span{font:800 28px var(--display)}
+.ask-grid strong{font:800 clamp(17px,1.8vw,21px)/1.2 var(--display);letter-spacing:-.02em}
 
 /* Ask slides */
-.ask-head{display:inline-block;background:var(--brand-gradient);padding:clamp(22px,3vw,36px) clamp(24px,4vw,48px);border-radius:28px 0 0 28px;margin:0 0 clamp(26px,4vw,44px) calc(-1 * clamp(24px,10vw,150px));padding-left:clamp(24px,10vw,150px);max-width:calc(100% + clamp(24px,10vw,150px))}
+.ask-head{display:inline-block;background:var(--brand-gradient);padding:clamp(22px,3vw,36px) clamp(24px,4vw,48px);border-radius:28px 0 0 28px;margin:0 0 clamp(26px,4vw,44px) calc(-1 * var(--gutter));padding-left:var(--gutter);max-width:calc(100% + var(--gutter))}
 .ask-head h2{max-width:14ch}
 .ask-body{font-size:clamp(18px,2vw,24px);line-height:1.4;max-width:720px}
 .ask-body p{margin-bottom:22px}
@@ -70,17 +82,17 @@ mark{background:var(--brand-gradient);color:inherit;padding:.02em .22em;border-r
 
 /* Partnership slide */
 .partner h2{font-size:clamp(32px,5vw,64px);margin-bottom:34px}
-.partner .lead{font-weight:600;font-size:clamp(20px,2.6vw,32px);line-height:1.25;margin-bottom:26px;font-family:Syne,sans-serif}
+.partner .lead{font-weight:400;font-size:clamp(20px,2.6vw,32px);line-height:1.25;margin-bottom:26px;font-family:var(--display)}
 
 /* Petition slide */
 .petition{background:#fff;justify-content:center;text-align:center}
 .petition h2{margin-bottom:34px}
 .petition iframe{width:640px;max-width:100%;height:2000px;border:0;background:#fff}
 
-.slide-number{position:absolute;right:clamp(24px,6vw,88px);bottom:30px;font:600 12px Poppins,sans-serif;letter-spacing:.1em}
+.slide-number{position:absolute;right:var(--gutter-wide);bottom:30px;font:600 12px Poppins,sans-serif;letter-spacing:.1em}
 .slide-number span{opacity:.55}
 
-footer{padding:24px clamp(20px,6vw,88px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;background:var(--black);color:#fff;font-size:13px;font-weight:500}
+footer{padding:24px var(--gutter-wide);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;background:var(--black);color:#fff;font-size:13px;font-weight:500}
 footer a{color:#fff;text-decoration:none}
 
 @media(max-width:700px){
