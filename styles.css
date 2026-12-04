@@ -14,7 +14,7 @@
   --wash:rgba(255,255,255,.84);
   --gutter:max(clamp(24px,10vw,150px),calc((100vw - 1100px)/2));
   --gutter-wide:max(clamp(20px,6vw,88px),calc((100vw - 1280px)/2));
-  --brand-gradient:linear-gradient(90deg,var(--teal),var(--red));
+  --brand-gradient:linear-gradient(90deg,color-mix(in srgb, var(--teal) 80%, transparent),color-mix(in srgb, var(--red) 80%, transparent));
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
