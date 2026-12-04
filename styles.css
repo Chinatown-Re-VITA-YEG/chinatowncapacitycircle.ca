@@ -87,7 +87,7 @@ mark{background:var(--brand-gradient);color:inherit;padding:.02em .22em;border-r
 /* Petition slide */
 .petition{background:#fff;justify-content:center;text-align:center}
 .petition h2{margin-bottom:34px}
-.petition iframe{width:640px;max-width:100%;height:2000px;border:0;background:#fff}
+.petition iframe{width:640px;max-width:100%;height:2400px;border:0;background:#fff}
 
 .slide-number{position:absolute;right:var(--gutter-wide);bottom:30px;font:600 12px Poppins,sans-serif;letter-spacing:.1em}
 .slide-number span{opacity:.55}
