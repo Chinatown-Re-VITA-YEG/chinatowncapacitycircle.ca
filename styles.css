@@ -71,6 +71,8 @@ mark{background:var(--brand-gradient);color:inherit;padding:.02em .22em;border-r
 .video-title{font-size:clamp(30px,4.4vw,56px);margin-bottom:clamp(20px,3vw,34px)}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
+@media(max-width:700px){.video-panel{padding:32px 16px 84px}.video-frame{border-radius:10px;aspect-ratio:auto;height:clamp(340px,100vw,520px)}.video-title{margin-bottom:18px}}
+
 
 
 /* Slide 4: the asks */
