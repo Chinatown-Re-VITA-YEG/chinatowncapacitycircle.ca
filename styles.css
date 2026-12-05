@@ -63,6 +63,11 @@ mark{background:var(--brand-gradient);color:inherit;padding:.02em .22em;border-r
 .button:hover{background:var(--red)}
 .button:focus-visible,nav a:focus-visible,.ask-grid a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
+/* Video */
+.video-panel{min-height:auto;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(76px,8vw,110px)}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
 /* Slide 4: the asks */
 .asks h2{margin-bottom:34px}
 .ask-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
